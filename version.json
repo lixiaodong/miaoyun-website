@@ -1,8 +1,8 @@
 {
-  "versionCode": 179,
-  "versionName": "1.7.52",
+  "versionCode": 180,
+  "versionName": "1.7.53",
   "downloadUrl": "https://github.com/lixiaodong/miaoyun-website/raw/refs/heads/main/app-release.apk",
   "forceUpdate": false,
-  "publishTime": "2026-10-28",
-  "updateLog": "· 修复 Android 12 及以下手机切换到中文、英文键盘时闪退\n· 「切换到其他输入法」按钮移到弹框顶部，一眼就能找到"
+  "publishTime": "2026-11-04",
+  "updateLog": "· 回复按钮跟着聊天对象变：恋爱对象按阶段推荐话题，客户推荐介绍产品、常见问题和推进成交\n· 键盘新增「介绍公司 / 介绍产品」按钮，可在我的大脑里开关和排序\n· 修复微信、QQ 第一次打开键盘认不出聊天对象，Telegram 也能认出了\n· 新增周卡会员\n· 拼音输入更准，系统字体调大不再被裁\n· AI 生成标识持续显示"
 }
