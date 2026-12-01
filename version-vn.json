@@ -1,8 +1,8 @@
 {
-  "versionCode": 180,
-  "versionName": "1.7.53-vn",
+  "versionCode": 185,
+  "versionName": "1.7.58-vn",
   "downloadUrl": "https://miaoyan.co/app-vn-release.apk",
   "forceUpdate": false,
-  "publishTime": "2026-11-04",
-  "updateLog": "· Cập nhật và sửa lỗi"
+  "publishTime": "2026-12-01",
+  "updateLog": "· Thêm bảng biểu tượng: emoji, kaomoji và ký hiệu, chạm biểu tượng mặt cười trên thanh trên cùng để mở\n· Gõ chữ ra emoji: gõ «haha» là có ngay 😂 trong gợi ý\n· Tin nhắn tiếng nước ngoài được tự động dịch sang ngôn ngữ của bạn\n· Trang gợi ý mở rộng được sắp xếp lại, đầy đủ hơn\n· Sửa lỗi và cải thiện độ ổn định"
 }
