@@ -1,8 +1,8 @@
 {
-  "versionCode": 185,
-  "versionName": "1.7.58",
+  "versionCode": 186,
+  "versionName": "1.7.59",
   "downloadUrl": "https://github.com/lixiaodong/miaoyun-website/raw/refs/heads/main/app-release.apk",
   "forceUpdate": false,
-  "publishTime": "2026-12-01",
-  "updateLog": "· 新增表情面板：表情、颜文字、符号一键发送，点顶部栏的笑脸打开\n· 打字出表情：打「哈哈」，候选里直接出 😄\n· 对方发外语自动翻译成你的语言；翻译免登录、不扣次数\n· 候选展开页重新排版，候选词更齐全\n· 修复若干问题，提升稳定性"
+  "publishTime": "2026-12-04",
+  "updateLog": "· 修复「设置 → 关于」里备案号显示乱码\n· 若干体验优化"
 }
