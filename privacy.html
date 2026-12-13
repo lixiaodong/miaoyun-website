@@ -4,8 +4,8 @@
 <body style="max-width:720px;margin:0 auto;padding:20px;font-family:-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.8;color:#333">
 
 <h1>妙言AI输入法 隐私政策</h1>
-<p><strong>更新日期：2026年10月25日</strong></p>
-<p><strong>生效日期：2026年10月25日</strong></p>
+<p><strong>更新日期：2026年12月13日</strong></p>
+<p><strong>生效日期：2026年12月13日</strong></p>
 
 <p>深圳市链方科技有限公司（以下简称"我们"）深知个人信息对您的重要性，我们将按法律法规要求，采取相应安全保护措施，尽力保护您的个人信息安全可控。</p>
 
@@ -22,8 +22,8 @@
 <table border="1" cellpadding="8" cellspacing="0" style="width:100%;border-collapse:collapse">
 <tr style="background:#f5f5f5"><th>信息类型</th><th>收集目的</th><th>存储位置</th><th>存储期限</th></tr>
 <tr><td>手机号码</td><td>账号注册与登录</td><td>云端服务器</td><td>账号存续期间</td></tr>
-<tr><td>您输入的聊天内容</td><td>作为上下文供 AI 生成回复</td><td><strong>加密传输至我们的服务器，并转发所选 AI 模型处理</strong></td><td>服务器端仅在会话处理期间保留；对话记录可在 App 内清空</td></tr>
-<tr><td>AI生成的回复文本</td><td>提供AI续写服务</td><td>云端（统计次数，不含文本内容）</td><td>30天</td></tr>
+<tr><td>您输入的聊天内容</td><td>作为上下文供 AI 生成回复</td><td><strong>加密传输至我们的服务器，并转发所选 AI 模型处理</strong></td><td><strong>对话内容（含 AI 回复）在服务器端加密存储</strong>，仅用于服务记录、使用统计与内容安全追溯，不用于模型训练；账号存续期间保留，<strong>注销账号时一并永久删除</strong></td></tr>
+<tr><td>AI生成的回复文本</td><td>提供AI续写服务</td><td>云端，<strong>加密存储回复文本</strong>，与对应的聊天内容一同保存</td><td>账号存续期间保留；注销账号时一并永久删除</td></tr>
 <tr><td>联系人/聊天对象信息</td><td>用户自行录入，用于个性化AI回复</td><td>云端服务器</td><td>账号存续期间</td></tr>
 <tr><td>游客标识与签发时的 IP 地址</td><td>未登录时识别免费用量额度；并按 IP 限制每日签发数量，防止批量刷取免费额度</td><td><strong>由我们的服务器签发的随机标识</strong>，连同签发时的 IP 地址存储于云端服务器；<strong>不读取</strong> Android ID、OAID 等设备原生标识符</td><td><strong>90 天后自动清除</strong></td></tr>
 <tr><td>剪贴板内容</td><td>快速粘贴对方消息到输入法</td><td>仅本地临时读取，不上传云端</td><td>不存储</td></tr>
@@ -48,6 +48,7 @@
 <h2>三、AI算法说明</h2>
 <p>我们的 AI 回复与图像识别功能，通过调用<strong>部署于中国大陆境内的第三方合规大模型服务</strong>（深度求索 DeepSeek、阿里云通义千问、月之暗面 Kimi）实现；语音转文字通过<strong>阿里云百炼实时语音识别</strong>实现（暂时不可用时改用科大讯飞语音识别兜底，均在服务端调用）。您输入的聊天上下文与扫屏截图，会先在服务端脱敏，再发送至上述模型服务用于生成回复，<strong>不会传输至境外模型服务</strong>。语音录音仅用于转写文字，不存储音频。<strong>我们不会将您的输入数据用于模型训练。</strong></p>
 <p>AI生成的所有回复均为辅助建议，最终发送决策由您自行做出。</p>
+<p><strong>关于人工智能生成内容标识：</strong>依据《人工智能生成合成内容标识办法》及 GB 45438-2025，我们在 AI 回复的展示区域<strong>持续显示「AI 生成」标识</strong>（生成过程中与生成完成后均不隐藏），生成完成后同时提示「已填至输入框，请确认后发送」；通过分享卡片分享 AI 回复时，卡片固定展示「回复由 AI 生成」。生成内容不会自动发送，需您确认后才会输入到聊天窗口。</p>
 
 <h2>四、数据共享与第三方SDK</h2>
 <table border="1" cellpadding="8" cellspacing="0" style="width:100%;border-collapse:collapse">
@@ -66,22 +67,34 @@
 <ul>
 <li><strong>查阅权</strong>：您可以在App内查看已保存的联系人信息和对话记录</li>
 <li><strong>更正权</strong>：您可以随时修改联系人信息</li>
-<li><strong>删除权</strong>：您可以清空聊天记录、删除联系人，或通过「设置→账号安全→注销账号」永久删除账号及所有关联数据</li>
+<li><strong>删除权</strong>：您可以清空聊天记录、删除联系人，或通过「设置 → 应用设置 → 注销账号」永久删除账号及所有关联数据</li>
 <li><strong>撤回同意</strong>：您可以随时在系统设置中关闭剪贴板读取权限和麦克风权限</li>
 </ul>
 
-<h2>六、数据安全</h2>
+<h2>六、注销账号</h2>
+<p>您可以在 App 内随时注销账号，操作路径：<strong>打开妙言AI输入法 →「设置」→「应用设置」→「注销账号」→ 确认注销</strong>（需处于登录状态）。</p>
+<p>注销后：</p>
+<ul>
+<li>您的账号立即失效，无法再次登录同一账号（如需继续使用可重新注册）；</li>
+<li>与该账号关联的手机号、联系人档案、上传资料及对话记录将在 <strong>7 日内</strong>从生产环境删除，备份数据在 30 日内清除；</li>
+<li>剩余会员时长、未使用的额度随账号一并作废，不予退还；</li>
+<li>依法需留存的交易与日志记录（如支付凭证、安全审计日志）按法定期限保存，期满后删除。</li>
+</ul>
+<p>如无法在 App 内完成注销，可发送邮件至 <strong>feedback@ichainfun.com</strong>，我们将在 15 个工作日内核实并处理。</p>
+
+<h2>七、数据安全</h2>
 <p>我们采用SSL/TLS加密传输、数据库访问控制等技术手段保护您的数据安全。所有云端数据存储于国内合规服务器。</p>
 
-<h2>七、未成年人保护</h2>
+<h2>八、未成年人保护</h2>
 <p>本服务主要面向成年人。如果您是未满14周岁的未成年人，请在监护人指导下使用。</p>
 
-<h2>八、联系我们</h2>
+<h2>九、联系我们</h2>
 <p>如有隐私相关问题，请通过以下方式联系我们：</p>
-<p>📧 邮箱：<a href="mailto:jetty@ichainfun.com">jetty@ichainfun.com</a>（公司主邮箱）<br>
-📧 备用：luojianming@miaoyan.co</p>
+<p>📧 客服与投诉：<a href="mailto:feedback@ichainfun.com">feedback@ichainfun.com</a><br>
+📧 个人信息保护负责人：<a href="mailto:jetty@ichainfun.com">jetty@ichainfun.com</a><br>
+📞 电话：17688721389</p>
 
-<h2>九、政策更新</h2>
+<h2>十、政策更新</h2>
 <p>我们可能会适时更新本隐私政策。更新后的版本将在本页面发布。</p>
 
 </body>
