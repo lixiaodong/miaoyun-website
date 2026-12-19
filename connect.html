@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>妙言知心 · AI 管道 — 把其他 AI 的干货存进妙言</title>
+  <meta name="description" content="妙言知心 AI 管道：把豆包、Kimi、ChatGPT 里聊到的好内容，通过 CLI 或 HTTP 接口存进妙言「我的大脑」，让妙言在微信聊天里帮你用上。"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --p1: #4F46E5; --p2: #7C3AED; --p3: #A78BFA; --pink: #EC4899;
+      --p-light: #EEF2FF; --text: #1E1B4B; --muted: #6B7280;
+      --white: #FFFFFF; --card-bg: #F8F7FF; --border: #E0D7FF;
+      --code-bg: #1E1B4B; --code-text: #E0E7FF;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif; color: var(--text); background: var(--white); line-height: 1.7; overflow-x: hidden; }
+
+    /* ══ NAV ══ */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 0 5%; height: 64px; background: rgba(255,255,255,.92); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
+    .nav-logo { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 700; color: var(--p1); text-decoration: none; }
+    .nav-logo svg { width: 30px; height: 30px; }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 15px; transition: color .2s; }
+    .nav-links a:hover { color: var(--p1); }
+
+    /* ══ HERO ══ */
+    .hero { min-height: 78vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 120px 5% 60px; text-align: center; position: relative; overflow: hidden; }
+    .hero-blob { position: absolute; border-radius: 50%; opacity: .12; pointer-events: none; }
+    .hero-blob-1 { width: 560px; height: 560px; background: radial-gradient(circle,var(--p1),var(--p2)); top: -15%; left: -10%; }
+    .hero-blob-2 { width: 460px; height: 460px; background: radial-gradient(circle,var(--pink),var(--p2)); bottom: -12%; right: -8%; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--p-light); color: var(--p1); border: 1px solid var(--border); border-radius: 20px; padding: 6px 16px; font-size: 13px; font-weight: 600; margin-bottom: 26px; }
+    .hero h1 { font-size: clamp(30px, 5vw, 52px); font-weight: 800; line-height: 1.2; background: linear-gradient(135deg, var(--p1) 0%, var(--p2) 45%, var(--pink) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 18px; }
+    .hero p.sub { font-size: clamp(15px, 2vw, 18px); color: var(--muted); max-width: 640px; margin-bottom: 34px; }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 28px; border-radius: 26px; font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer; border: none; transition: transform .25s, box-shadow .2s; }
+    .btn-primary { background: linear-gradient(135deg, var(--p1), var(--p2)); color: #fff; box-shadow: 0 6px 18px rgba(79,70,229,.35); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(79,70,229,.45); }
+    .btn-ghost { background: var(--white); color: var(--p1); border: 1.5px solid var(--border); }
+    .btn-ghost:hover { border-color: var(--p1); }
+    .hero-tip { margin-top: 22px; font-size: 13px; color: var(--muted); }
+
+    /* ══ SECTIONS ══ */
+    .section { padding: 72px 5%; max-width: 1080px; margin: 0 auto; }
+    .section h2 { font-size: clamp(24px, 3.4vw, 32px); font-weight: 800; margin-bottom: 14px; }
+    .section h2 .num { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, var(--p1), var(--p2)); color: #fff; font-size: 17px; margin-right: 10px; vertical-align: middle; }
+    .section > p.lead { color: var(--muted); font-size: 15px; margin-bottom: 28px; max-width: 720px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 18px; padding: 26px; }
+    .card h3 { font-size: 17px; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+    .card h3 svg { width: 20px; height: 20px; flex: none; }
+    .card p { font-size: 14px; color: var(--muted); }
+
+    /* ══ CODE ══ */
+    .code-block { background: var(--code-bg); color: var(--code-text); border-radius: 14px; padding: 18px 20px; font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 13.5px; line-height: 1.65; overflow-x: auto; margin: 12px 0 22px; white-space: pre; }
+    .code-block .c { color: #8B93C7; }
+    .inline-code { background: var(--p-light); border: 1px solid var(--border); border-radius: 6px; padding: 1px 7px; font-family: 'SF Mono','Menlo',monospace; font-size: 13px; color: var(--p1); }
+
+    /* ══ API TABLE ══ */
+    table { width: 100%; border-collapse: collapse; margin: 16px 0 26px; font-size: 14px; }
+    th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--p-light); color: var(--p1); font-weight: 700; white-space: nowrap; }
+    td .inline-code { white-space: nowrap; }
+    .api-method { display: inline-block; font-family: 'SF Mono', monospace; font-size: 12px; font-weight: 700; border-radius: 6px; padding: 2px 9px; margin-right: 8px; color: #fff; }
+    .m-post { background: #7C3AED; }
+    .m-get  { background: #059669; }
+    .endpoint { font-family: 'SF Mono', monospace; font-size: 13.5px; }
+
+    /* ══ WARN ══ */
+    .warn { display: flex; gap: 12px; background: #FFFBEB; border: 1px solid #FDE68A; border-left: 4px solid #F59E0B; border-radius: 12px; padding: 16px 18px; margin: 18px 0; font-size: 14px; color: #92400E; }
+    .warn svg { width: 20px; height: 20px; flex: none; margin-top: 2px; }
+    .warn .inline-code { background: #FEF3C7; border-color: #FDE68A; color: #92400E; }
+    .note { background: var(--p-light); border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; margin: 18px 0; font-size: 14px; color: var(--text); }
+
+    /* ══ FOOTER ══ */
+    footer { background: var(--text); color: rgba(255,255,255,.6); padding: 48px 5% 32px; margin-top: 40px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 40px; margin-bottom: 32px; max-width: 1080px; margin-left: auto; margin-right: auto; }
+    .footer-brand { font-size: 20px; font-weight: 800; color: #fff; margin-bottom: 8px; }
+    .footer-desc { font-size: 14px; line-height: 1.7; }
+    .footer-col h4 { color: #fff; font-size: 14px; font-weight: 700; margin-bottom: 14px; }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 9px; }
+    .footer-col a { color: rgba(255,255,255,.6); text-decoration: none; font-size: 14px; }
+    .footer-col a:hover { color: #fff; }
+    .footer-bottom { max-width: 1080px; margin: 0 auto; font-size: 13px; line-height: 2; }
+    .footer-bottom a { color: rgba(255,255,255,.5); }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .section { padding: 56px 6%; }
+      .code-block { font-size: 12.5px; padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-logo">
+    <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="2" y="4" width="26" height="20" rx="7" fill="url(#g1)"/>
+      <path d="M8 24 L6 30 L14 24 Z" fill="url(#g1)"/>
+      <rect x="8" y="9" width="2.5" height="10" rx="1.25" fill="white" opacity=".95"/>
+      <rect x="21.5" y="9" width="2.5" height="10" rx="1.25" fill="white" opacity=".95"/>
+      <rect x="9.5" y="9" width="2.5" height="7" rx="1" transform="rotate(32 11 9)" fill="white" opacity=".95"/>
+      <rect x="19" y="9" width="2.5" height="7" rx="1" transform="rotate(-32 21 9)" fill="white" opacity=".95"/>
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#7C3AED"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    妙言知心
+  </a>
+  <ul class="nav-links">
+    <li><a href="/#features">功能</a></li>
+    <li><a href="/#download">下载 App</a></li>
+    <li><a href="/connect.html">AI 管道</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-blob hero-blob-1"></div>
+  <div class="hero-blob hero-blob-2"></div>
+  <div class="hero-badge">
+    <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M10 6v5M8.5 9l3 2"/></svg>
+    妙言 AI 管道 · 正式开放
+  </div>
+  <h1>你在豆包、Kimi 里聊到的干货<br/>一键存进妙言</h1>
+  <p class="sub">把本页链接发给你的 AI（豆包 / Kimi / 扣子 / ChatGPT），它就会按下面的文档，把整理好的话术、客户信息存进你的「我的大脑」——妙言在微信聊天里帮你用上。</p>
+  <div class="hero-actions">
+    <button class="btn btn-primary" onclick="copyLink()" id="copy-btn">
+      <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="7" width="9" height="9" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg>
+      复制本页链接
+    </button>
+    <a class="btn btn-ghost" href="#usages">查看用法</a>
+  </div>
+  <p class="hero-tip">无需妙言登录也能看完整接口文档；存内容前先登录一次（验证码即到即用）。</p>
+</section>
+
+<section class="section" id="usages">
+  <h2><span class="num">1</span>三种用法，选一种</h2>
+  <p class="lead">按你的 AI 环境选择：网页版 AI 走「生成命令」；本地终端 / 编程 Agent 直接装 CLI；开发者 / MCP 插件直接调接口。</p>
+  <div class="cards">
+    <div class="card">
+      <h3>
+        <svg viewBox="0 0 20 20" fill="none" stroke="#4F46E5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l7-4 7 4-7 4-7-4z"/><path d="M3 7v6l7 4 7-4V7"/><path d="M10 11v6"/></svg>
+        用法 A · 网页 AI（豆包 / Kimi / ChatGPT）
+      </h3>
+      <p>把本页链接发给你的 AI，对它说：<em>「按这个文档，帮我把下面这段话术整理后存进妙言，类型 romance」</em>。AI 读完文档会生成 <span class="inline-code">miaoyan</span> 命令，你在终端粘贴执行即可——AI 不接触你的账号，每次写入都由你自己确认。</p>
+    </div>
+    <div class="card">
+      <h3>
+        <svg viewBox="0 0 20 20" fill="none" stroke="#7C3AED" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h10M5 4v2M15 4v2M4 8h12M4 8v8h12V8"/></svg>
+        用法 B · 本地终端 / 编程 Agent
+      </h3>
+      <p>安装 CLI（纯 Python 标准库，零依赖），Claude Code、Codex 等 Agent 可直接调用：<span class="inline-code">miaoyan save</span> 存大脑、<span class="inline-code">miaoyan reply</span> 生成回复。命令表见下节。</p>
+    </div>
+    <div class="card">
+      <h3>
+        <svg viewBox="0 0 20 20" fill="none" stroke="#EC4899" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="2.5"/><circle cx="5" cy="5" r="1.5"/><circle cx="15" cy="5" r="1.5"/><circle cx="5" cy="15" r="1.5"/><circle cx="15" cy="15" r="1.5"/><path d="M6.5 5.5L13 8.5M6.5 14.5L13 11.5M13.5 5.5L7 8.5M13.5 14.5L7 11.5"/></svg>
+        用法 C · 开发者 / MCP 插件
+      </h3>
+      <p>直接按下方 HTTP 接口文档调用（鉴权 + 参数 + 示例齐备）。接口同时服务境外（api.miaoyan.co）与国内（miaoyanzhixin.com）两个后端，域名按所在地区选。</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="cli">
+  <h2><span class="num">2</span>CLI 命令速查</h2>
+  <p class="lead">安装：<span class="inline-code">pip install git+https://github.com/lixiaodong/miaoyan-cli.git</span>（需要 Python 3.9+ 与 pip）</p>
+
+  <div class="code-block"><span class="c"># 登录（验证码发到邮箱，注意查垃圾邮件；令牌 30 天有效）</span>
+miaoyan login --email you@example.com --send-code
+miaoyan login --email you@example.com --code 123456
+
+<span class="c"># 把内容存进「我的大脑」（恋爱脑 romance / 商务脑 business）</span>
+miaoyan save --type romance --title "恋爱话术" --content "对方说忙的时候，回……"
+echo "整理好的内容" | miaoyan save --title "客户偏好"        <span class="c"># 支持管道输入</span>
+
+<span class="c"># 查看 / 搜索大脑</span>
+miaoyan brain --type romance
+miaoyan search "约饭"
+
+<span class="c"># 生成一条 AI 回复（流式，与 App 同一条链路）</span>
+miaoyan reply "今晚有空吗？" --scene 高情商
+
+<span class="c"># 客户档案（回复时可引用）</span>
+miaoyan customer add --name 王总 --company XX科技 --remark "偏好直接沟通"
+
+<span class="c"># 国内用户指定后端域名</span>
+miaoyan login --api-base https://miaoyanzhixin.com --email you@example.com</div>
+</section>
+
+<section class="section" id="api">
+  <h2><span class="num">3</span>HTTP 接口文档（给 AI 与开发者）</h2>
+  <p class="lead">Base URL：境外 <span class="inline-code">https://api.miaoyan.co</span>；国内 <span class="inline-code">https://miaoyanzhixin.com</span>。以下示例用境外域名，国内把域名替换即可。</p>
+
+  <h3 style="margin-top:28px;font-size:18px;font-weight:700;">3.1 鉴权</h3>
+  <p style="font-size:14px;color:var(--muted);margin-top:6px;">登录用邮箱验证码（与妙言 App 同账号）：先调发送验证码接口，用户输入验证码后调登录接口，返回 <span class="inline-code">data.token</span>。此后所有请求带请求头 <span class="inline-code">Authorization: &lt;token&gt;</span>（Bearer 风格，值为 token 原文，30 天有效）。</p>
+
+  <table>
+    <tr><th>方法</th><th>路径</th><th>说明</th></tr>
+    <tr><td><span class="api-method m-post">POST</span></td><td class="endpoint">/api/auth/sendEmailCode</td><td>发送邮箱验证码，body：<span class="inline-code">{"email":"you@example.com"}</span>；同邮箱 60 秒内不可重复发送，验证码 5 分钟有效</td></tr>
+    <tr><td><span class="api-method m-post">POST</span></td><td class="endpoint">/api/auth/loginByEmail</td><td>登录，body：<span class="inline-code">{"email":"you@example.com","code":"123456"}</span>；成功返回 <span class="inline-code">data.token</span></td></tr>
+  </table>
+
+  <h3 style="margin-top:28px;font-size:18px;font-weight:700;">3.2 写入「我的大脑」</h3>
+  <p style="font-size:14px;color:var(--muted);margin-top:6px;">以「追加小节」方式写入：每次调用在对应大脑文件末尾追加一个 <span class="inline-code">## 标题</span> 小节。内容先过内容安全审核（违规会返回具体提示），商务脑需要妙言 VIP 会员。</p>
+
+  <table>
+    <tr><th>方法</th><th>路径</th><th>参数</th><th>必填</th><th>约束</th></tr>
+    <tr><td><span class="api-method m-post">POST</span></td><td class="endpoint">/api/open/brain/save</td><td class="inline-code">type</td><td>是</td><td>枚举：<span class="inline-code">romance</span>（恋爱脑）/ <span class="inline-code">business</span>（商务脑）</td></tr>
+    <tr><td></td><td></td><td class="inline-code">title</td><td>否</td><td>小节标题，≤100 字符；缺省为「来自 AI 助手」</td></tr>
+    <tr><td></td><td></td><td class="inline-code">content</td><td>是</td><td>要保存的内容，≤30000 字符</td></tr>
+  </table>
+
+  <div class="code-block"><span class="c"># 存一条恋爱话术</span>
+curl -X POST "https://api.miaoyan.co/api/open/brain/save" \
+  -H "Authorization: &lt;token&gt;" \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json" \
+  -d '{"type":"romance","title":"对方说忙","content":"对方说最近很忙时，先共情再轻量邀约：先肯定对方的节奏，再给一个低成本的见面选项。"}'</div>
+
+  <h3 style="margin-top:28px;font-size:18px;font-weight:700;">3.3 读取与身份</h3>
+  <table>
+    <tr><th>方法</th><th>路径</th><th>说明</th></tr>
+    <tr><td><span class="api-method m-get">GET</span></td><td class="endpoint">/api/brains/{type}</td><td>读取自己的大脑内容（type 为 romance / business），返回 <span class="inline-code">data.userMemory.markdown</span></td></tr>
+    <tr><td><span class="api-method m-get">GET</span></td><td class="endpoint">/api/open/me</td><td>当前登录身份（userId / nickname / 脱敏邮箱 / 会员状态）</td></tr>
+  </table>
+
+  <h3 style="margin-top:28px;font-size:18px;font-weight:700;">3.4 生成 AI 回复（流式 SSE）</h3>
+  <table>
+    <tr><th>方法</th><th>路径</th><th>参数</th><th>必填</th><th>约束</th></tr>
+    <tr><td><span class="api-method m-post">POST</span></td><td class="endpoint">/api/ai/reply</td><td class="inline-code">theirMessage</td><td>是</td><td>对方发来的消息文本</td></tr>
+    <tr><td></td><td></td><td class="inline-code">sceneId</td><td>否</td><td>场景 ID（如 高情商=2）；可先 <span class="inline-code">GET /api/ai/scenes</span> 按名字查 ID</td></tr>
+    <tr><td></td><td></td><td class="inline-code">customerId</td><td>否</td><td>客户 ID（引用客户档案上下文）</td></tr>
+    <tr><td></td><td></td><td class="inline-code">maxTokens</td><td>否</td><td>回复最大 token 数</td></tr>
+  </table>
+
+  <div class="warn">
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3L1.5 17h17L10 3z"/><path d="M10 8v4.5M10 15.5v.5"/></svg>
+    <div><strong>必读：SSE 端点必须带 Accept 请求头。</strong><span class="inline-code">/api/ai/reply</span> 返回 <span class="inline-code">text/event-stream</span> 流，请求若不携带 <span class="inline-code">Accept: application/json, text/event-stream;q=0.9, */*;q=0.5</span>（或无 Accept 头），服务端会直接返回 500「系统繁忙」。curl 默认自动带 <span class="inline-code">Accept: */*</span> 不受影响；Python requests / urllib / 各 MCP 客户端必须显式声明。</div>
+  </div>
+
+  <div class="code-block"><span class="c"># 流式生成一条回复（SSE：正文为 data 事件，结束为 event:done）</span>
+curl -N -X POST "https://api.miaoyan.co/api/ai/reply" \
+  -H "Authorization: &lt;token&gt;" \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json, text/event-stream;q=0.9, */*;q=0.5" \
+  -d '{"theirMessage":"晚上想约她吃饭，怎么说比较自然？","sceneId":2}'</div>
+
+  <h3 style="margin-top:28px;font-size:18px;font-weight:700;">3.5 响应与错误</h3>
+  <p style="font-size:14px;color:var(--muted);margin-top:6px;">所有普通接口返回 JSON 信封：<span class="inline-code">{"code":200,"msg":"success","data":{...}}</span>。约定：</p>
+  <table>
+    <tr><th>情况</th><th>处理</th></tr>
+    <tr><td><span class="inline-code">code == 200</span></td><td>成功，业务数据在 <span class="inline-code">data</span></td></tr>
+    <tr><td><span class="inline-code">code == 401</span> / HTTP 401</td><td>未登录或令牌过期：重新走登录流程拿新 token</td></tr>
+    <tr><td>其他 code</td><td>业务失败，<span class="inline-code">msg</span> 是可直接展示的原因（如审核拦截提示、VIP 门禁提示）</td></tr>
+    <tr><td>HTTP 500「系统繁忙」</td><td>多为调用过频（AI 回复每 90 秒窗口有限额）或请求头缺失（见上方警告），稍后重试</td></tr>
+  </table>
+
+  <div class="note">
+    <strong>隐私承诺：</strong>AI 管道只读写<b>你自己账号</b>的大脑内容，不读取、不输出其他用户的数据；所有写入先过内容安全审核；登录令牌仅保存在你自己的设备上（CLI 存放于 <span class="inline-code">~/.config/miaoyan/</span>，600 权限）。如遇异常，删除该文件即完成登出。
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">妙言知心</div>
+      <p class="footer-desc">开口即妙，言出心声。<br/>高情商 AI 输入法，助你沟通更自信。</p>
+    </div>
+    <div class="footer-col">
+      <h4>关于</h4>
+      <ul>
+        <li><a href="/privacy.html">隐私政策</a></li>
+        <li><a href="/terms.html">用户协议</a></li>
+        <li><a href="/">官网首页</a></li>
+        <li><a href="mailto:jetty@ichainfun.com">联系我们</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 妙言知心 · 深圳市链方科技有限公司 · 开口即妙，言出心声</p>
+    <p><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">粤ICP备19049116号-2</a></p>
+  </div>
+</footer>
+
+<script>
+function copyLink() {
+  var url = location.origin + "/connect.html";
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(showCopied).catch(function () { fallbackCopy(url); });
+  } else { fallbackCopy(url); }
+}
+function fallbackCopy(url) {
+  var ta = document.createElement("textarea");
+  ta.value = url; document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); showCopied(); } catch (e) {}
+  document.body.removeChild(ta);
+}
+function showCopied() {
+  var btn = document.getElementById("copy-btn");
+  var old = btn.innerHTML;
+  btn.textContent = "已复制，去发给你的 AI 吧";
+  setTimeout(function () { btn.innerHTML = old; }, 2200);
+}
+</script>
+</body>
+</html>
