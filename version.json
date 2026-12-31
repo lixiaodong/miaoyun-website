@@ -1,8 +1,8 @@
 {
-  "versionCode": 187,
-  "versionName": "1.7.60",
-  "downloadUrl": "https://github.com/lixiaodong/miaoyun-website/raw/refs/heads/main/miaoyan-v1.7.60.apk",
+  "versionCode": 188,
+  "versionName": "1.7.61",
+  "downloadUrl": "https://github.com/lixiaodong/miaoyun-website/raw/refs/heads/main/app-release.apk",
   "forceUpdate": false,
-  "publishTime": "2026-12-31",
-  "updateLog": "· 修复首次扫屏预览为空，优化深色页面识别\n· 翻译改为点击触发，验证码气泡不再遮挡候选词\n· 云端大脑只显示名称，个人资料单独展示"
+  "publishTime": "2027-01-01",
+  "updateLog": "节日当天点破冰，先送上应景祝福，再结合对方近况自然接话。重新生成时保留节日，换一种说法。"
 }
