@@ -1,8 +1,8 @@
 {
-  "versionCode": 186,
-  "versionName": "1.7.59-vn",
-  "downloadUrl": "https://miaoyan.co/app-vn-release.apk",
+  "versionCode": 187,
+  "versionName": "1.7.60-vn",
+  "downloadUrl": "https://miaoyan.co/dieungon-v1.7.60.apk",
   "forceUpdate": false,
-  "publishTime": "2026-12-03",
-  "updateLog": "· Sửa lỗi và cải thiện trải nghiệm"
+  "publishTime": "2026-12-31",
+  "updateLog": "Cải thiện xem trước văn bản khi quét màn hình lần đầu. Chỉ dịch khi nhấn nút. Mã xác minh hiển thị riêng, không che gợi ý."
 }
