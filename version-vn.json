@@ -1,8 +1,8 @@
 {
-  "versionCode": 187,
-  "versionName": "1.7.60-vn",
-  "downloadUrl": "https://miaoyan.co/dieungon-v1.7.60.apk",
+  "versionCode": 188,
+  "versionName": "1.7.61-vn",
+  "downloadUrl": "https://miaoyan.co/dieungon-v1.7.61.apk",
   "forceUpdate": false,
-  "publishTime": "2026-12-31",
-  "updateLog": "Cải thiện xem trước văn bản khi quét màn hình lần đầu. Chỉ dịch khi nhấn nút. Mã xác minh hiển thị riêng, không che gợi ý."
+  "publishTime": "2027-01-01",
+  "updateLog": "Vào ngày lễ, lời mở đầu sẽ bắt đầu bằng lời chúc phù hợp với người nhận. Nhấn tạo lại để đổi cách chúc."
 }
